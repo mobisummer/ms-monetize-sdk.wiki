@@ -9,20 +9,17 @@ SDK聚合了横幅，原生，插屏，激励视频四种类型广告。SDK会�
 ms-monetize-sdk SDK 通过github来提供aar依赖包. 通过下面的gradle配置来依赖SDK
 
 ```groovy
+//添加至build.gradle(project)
 repositories {
-     // ... other project repositories
      maven { url "https://raw.githubusercontent.com/mobisummer/ms-monetize-sdk/master" }
  }
 
- // ...
-
+//添加至build.gradle(module)
  dependencies {
- // ... other project dependencies
- // MUST add this dependency
+   // these dependencies are required
   implementation 'com.google.code.gson:gson:2.8.5'
   implementation 'com.ms.small:small:0.0.9'
   implementation 'com.ms.monetize:sdk:3.1.5-small'
-  
   implementation 'com.android.support:appcompat-v7:27.1.1'
  }
 ```
@@ -64,7 +61,7 @@ mBannerAdView.loadAd(request);
 ```java
 mNativeAd = new NativeAd(getActivity());
 mNativeAd.setAdListener(mAdListener);
-AdRequest request = AdRequest.newBuilder().pid(“PID”).build();
+AdRequest request = AdRequest.newBuilder().pid("PID").build();
 mNativeAd.loadAd(request);
 ```
 

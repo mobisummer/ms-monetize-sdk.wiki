@@ -8,29 +8,25 @@ SDK aggregated banner,native,interstitial,reward video of these types of ads. SD
 
 The ms-monetize-sdk SDK is available as an AAR via github. To add the sdk dependency, open your project’s build.gradle and update the repositories and dependencies blocks as follows:
 
-```
+```groovy
+//添加至build.gradle(project)
 repositories {
-     // ... other project repositories
      maven { url "https://raw.githubusercontent.com/mobisummer/ms-monetize-sdk/master" }
  }
 
- // ...
-
+//添加至build.gradle(module)
  dependencies {
- // ... other project dependencies
- // MUST add this dependency
+   // these dependencies are required
   implementation 'com.google.code.gson:gson:2.8.5'
   implementation 'com.ms.small:small:0.0.9'
-  implementation 'com.ms.monetize:sdk:3.1.0'
+  implementation 'com.ms.monetize:sdk:3.1.5-small'
+  implementation 'com.android.support:appcompat-v7:27.1.1'
  }
 ```
-
-<br>
 
 #### APPID & PID
 
 APPID & PID you should contact our business to get.
-<br>
 
 #### Init Sdk
 
@@ -38,47 +34,40 @@ APPID & PID you should contact our business to get.
 MsAdsSdk.start(Context context, String APPID); //as soon as posible do it
 ```
 
-<br>
 ####Satistic WebView
 when your WebView call shouldOverrideUrlLoading,you should do this
 
-```
+```java
 @Override
-public boolean shouldOverrideUrlLoading(WebView view, String url) {
-        view.loadUrl(url);
-        MsAdsSdk.statistic(webView);
-        return true;
+public boolean shouldOverrideUrlLoading(WebView webview, String url) {
+        return MsAdsSdk.statistic(webview, url);
 }
 ```
 
-<br>
-
 #### Banner
 
-```
+```java
 mBannerAdView = new BannerAdView(getActivity());
 mBannerAdView.setAdListener(mAdListener);
 AdRequest request = AdRequest.newBuilder().pid("PID").build();
 mBannerAdView.loadAd(request);
 ```
 
-<br>
-
 #### Native
 
 - **load ad**
 
-```
+```java
 mNativeAd = new NativeAd(getActivity());
 mNativeAd.setAdListener(mAdListener);
-AdRequest request = AdRequest.newBuilder().pid(“PID”).build();
+AdRequest request = AdRequest.newBuilder().pid("PID").build();
 mNativeAd.loadAd(request);
 ```
 
 - **show ad**
   when adlistener's onAdLoaded called,you can get choose source from NariveAdAssests.
 
-```
+```java
 NativeAdAssets assets = mNativeAd.getNativeAdAssets();//get source set
 NativeAdAssets.Image icon = assets.getIcon();
 NativeAdAssets.Image cover = assets.getCover();
@@ -90,7 +79,7 @@ String callToAction = assets.getCallToAction();
 - **register interaction**
   you should register interaction then your ad can be clickable.
 
-```
+```java
 mNativeAd.registerViewForInteraction(mNativeAssetsContainer,
                                              mBtnCTA,
                                              mTvTitle,
@@ -98,11 +87,9 @@ mNativeAd.registerViewForInteraction(mNativeAssetsContainer,
                                              mIvCover);
 ```
 
-<br>
-
 #### Interstitial
 
-```
+```java
 mInterstitialAd= new InterstitialAd(getActivity());
 mInterstitialAd.setAdListener(mAdListener);
 AdRequest request = AdRequest.newBuilder().pid("PID").build();
@@ -111,15 +98,14 @@ mInterstitialAd.loadAd(request);
 
 when adListener's onAdloaded called,you can call this code
 
-```
+```java
 mInterstitialAd.show();
 ```
 
-<br>
 #### Rewarded Video
 
-```
-mVideoAd = new VideoAd(getActivity(), “pid”, "userId");//userId from your app,and when reward video played,we will notify you from server-to-server.
+```java
+mVideoAd = new VideoAd(getActivity(), "pid", "userId");//userId from your app,and when reward video played,we will notify you from server-to-server.
 mVideoAd.init();//it will preload video
 mVideoAd.loadAd(mAdListener);//load video
 mVideoAd.show()//when ad loaded,you may call it to show ad
