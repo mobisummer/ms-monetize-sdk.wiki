@@ -3,7 +3,6 @@
 #### 介绍
 
 SDK聚合了横幅，原生，插屏，激励视频四种类型广告。SDK会根据网络，激励变化选择不同的广告源，确保用户获得最大收益。
-<br>
 
 #### Getting Started
 
@@ -28,20 +27,15 @@ repositories {
  }
 ```
 
-<br>
-
 #### APPID & PID
 
 请联系商务获取APPID,及PID
-<br>
 
 #### 初始化
 
 ```java
 MsAdsSdk.start(Context context, String APPID); //尽可能早初始化sdk
 ```
-
-<br>
 
 #### WebView 统计
 
@@ -54,8 +48,6 @@ public boolean shouldOverrideUrlLoading(WebView webview, String url) {
 }
 ```
 
-<br>
-
 #### 横幅广告
 
 ```java
@@ -64,8 +56,6 @@ mBannerAdView.setAdListener(mAdListener);
 AdRequest request = AdRequest.newBuilder().pid("PID").build();
 mBannerAdView.loadAd(request);
 ```
-
-<br>
 
 #### 原生广告
 
@@ -101,8 +91,6 @@ mNativeAd.registerViewForInteraction(mNativeAssetsContainer,
                                              mIvCover);
 ```
 
-<br>
-
 #### 插屏广告
 
 ```java
@@ -117,8 +105,6 @@ mInterstitialAd.loadAd(request);
 ```java
 mInterstitialAd.show();
 ```
-
-<br>
 
 #### Reward Video
 
