@@ -8,20 +8,22 @@ SDK aggregated banner,native,interstitial,reward video of these types of ads. SD
 
 The ms-monetize-sdk SDK is available as an AAR via github. To add the sdk dependency, open your project’s build.gradle and update the repositories and dependencies blocks as follows:
 
+1. add to build.gradle(project)
 ```groovy
-//添加至build.gradle(project)
 repositories {
      maven { url "https://raw.githubusercontent.com/mobisummer/ms-monetize-sdk/master" }
  }
+```
 
-//添加至build.gradle(module)
- dependencies {
-   // these dependencies are required
+2. add to build.gradle(module)
+```groovy
+dependencies {
+  // these dependencies are required
   implementation 'com.google.code.gson:gson:2.8.5'
   implementation 'com.ms.small:small:0.0.9'
   implementation 'com.ms.monetize:sdk:3.1.5-small'
   implementation 'com.android.support:appcompat-v7:27.1.1'
- }
+}
 ```
 
 #### APPID & PID
